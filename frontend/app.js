@@ -1,6 +1,31 @@
 const API = '/api';
 const $ = id => document.getElementById(id);
 
+const token = localStorage.getItem('token');
+if (!token) location.href = 'login.html';
+
+$('usuarioLogado').textContent = `👤 ${localStorage.getItem('usuario') || ''}`;
+
+function sair() {
+  localStorage.removeItem('token');
+  localStorage.removeItem('usuario');
+  location.href = 'login.html';
+}
+$('sair').addEventListener('click', sair);
+
+async function api(url, opcoes = {}) {
+  const r = await fetch(url, {
+    ...opcoes,
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+      ...(opcoes.headers || {})
+    }
+  });
+  if (r.status === 401) { sair(); throw new Error('Sessão expirada'); }
+  return r;
+}
+
 function esc(t) {
   return String(t ?? '-').replace(/[&<>"']/g, c => (
     { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
@@ -28,7 +53,7 @@ async function checarSaude() {
 let cache = [];
 
 async function carregar() {
-  const r = await fetch(`${API}/equipamentos`);
+  const r = await api(`${API}/equipamentos`);
   cache = await r.json();
   $('lista').innerHTML = cache.map(e => `
     <tr>
@@ -61,9 +86,8 @@ $('form').addEventListener('submit', async ev => {
     status: $('statusEq').value
   };
   const id = $('id').value;
-  const r = await fetch(id ? `${API}/equipamentos/${id}` : `${API}/equipamentos`, {
+  const r = await api(id ? `${API}/equipamentos/${id}` : `${API}/equipamentos`, {
     method: id ? 'PUT' : 'POST',
-    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body)
   });
   if (!r.ok) return alert('Erro: patrimônio duplicado ou dados inválidos');
@@ -93,7 +117,7 @@ $('lista').addEventListener('click', async ev => {
 
   if (btn.dataset.acao === 'excluir') {
     if (!confirm('Excluir equipamento?')) return;
-    await fetch(`${API}/equipamentos/${id}`, { method: 'DELETE' });
+    await api(`${API}/equipamentos/${id}`, { method: 'DELETE' });
     carregar();
   }
 });

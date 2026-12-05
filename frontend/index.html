@@ -4,12 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Inventário de Equipamentos</title>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <header>
     <h1>Inventário de Equipamentos Médicos</h1>
-    <span id="status" class="badge">verificando...</span>
+    <div class="header-dir">
+      <span id="status" class="badge">verificando...</span>
+      <span id="usuarioLogado" class="badge ok"></span>
+      <button id="sair" class="sair">Sair</button>
+    </div>
   </header>
 
   <main>
@@ -51,6 +55,6 @@
     </section>
   </main>
 
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

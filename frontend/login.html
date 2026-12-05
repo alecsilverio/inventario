@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login - Inventário</title>
+  <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body class="login-body">
+  <div class="login-card">
+    <div class="login-topo">
+      <h1>Inventário de Equipamentos</h1>
+      <p>Acesso restrito</p>
+    </div>
+    <form id="loginForm" class="login-form">
+      <label for="usuario">Usuário</label>
+      <input id="usuario" placeholder="Digite seu usuário" required autofocus>
+      <label for="senha">Senha</label>
+      <input id="senha" type="password" placeholder="Digite sua senha" required>
+      <p id="erro" class="erro" hidden></p>
+      <button type="submit">Entrar</button>
+    </form>
+  </div>
+  <script src="login.js?v=4"></script>
+</body>
+</html>
