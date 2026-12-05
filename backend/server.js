@@ -28,17 +28,17 @@ app.post('/api/equipamentos', async (req, res) => {
   const { nome, setor, patrimonio, status } = req.body;
   try {
     const r = await pool.query(
-      'INSERT INTO equipamentos (nome,setor,patrimonio,status) VALUES ($1,$2,$3,$4) RETURNING *',
-      [nome, setor, patrimonio, status || 'Ativo']);
+      'INSERT INTO equipamentos (nome,unidade,setor,patrimonio,status) VALUES ($1,$2,$3,$4) RETURNING *',
+      [nome, unidade, setor, patrimonio, status || 'Ativo']);
     res.status(201).json(r.rows[0]);
   } catch (e) { res.status(400).json({ erro: e.message }); }
 });
 
 app.put('/api/equipamentos/:id', async (req, res) => {
-  const { nome, setor, patrimonio, status } = req.body;
+  const { nome, unidade, setor, patrimonio, status } = req.body;
   const r = await pool.query(
     'UPDATE equipamentos SET nome=$1,setor=$2,patrimonio=$3,status=$4 WHERE id=$5 RETURNING *',
-    [nome, setor, patrimonio, status, req.params.id]);
+    [nome, unidade, setor, patrimonio, status, req.params.id]);
   res.json(r.rows[0]);
 });
 
