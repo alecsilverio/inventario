@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Inventário de Equipamentos</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <header>
@@ -27,27 +27,30 @@
           <option>Inativo</option>
         </select>
         <button type="submit">Salvar</button>
+        <button type="button" id="cancelar" class="sec" hidden>Cancelar</button>
       </form>
     </section>
 
     <section class="card">
       <h2>Equipamentos</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Nome</th>
-            <th>Unidade</th>
-            <th>Setor</th>
-            <th>Patrimônio</th>
-            <th>Status</th>
-            <th>Ações</th>
-          </tr>
-        </thead>
-        <tbody id="lista"></tbody>
-      </table>
+      <div class="tabela-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Unidade</th>
+              <th>Setor</th>
+              <th>Patrimônio</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="lista"></tbody>
+        </table>
+      </div>
     </section>
   </main>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

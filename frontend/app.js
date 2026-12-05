@@ -1,6 +1,18 @@
 const API = '/api';
 const $ = id => document.getElementById(id);
 
+function esc(t) {
+  return String(t ?? '-').replace(/[&<>"']/g, c => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+  ));
+}
+
+function classeStatus(s) {
+  if (s === 'Manutenção') return 'tag manut';
+  if (s === 'Inativo') return 'tag inativo';
+  return 'tag';
+}
+
 async function checarSaude() {
   try {
     const r = await fetch(`${API}/health`);
@@ -13,20 +25,30 @@ async function checarSaude() {
   }
 }
 
+let cache = [];
+
 async function carregar() {
-  const dados = await (await fetch(`${API}/equipamentos`)).json();
-  $('lista').innerHTML = dados.map(e => `
+  const r = await fetch(`${API}/equipamentos`);
+  cache = await r.json();
+  $('lista').innerHTML = cache.map(e => `
     <tr>
-      <td>${e.nome}</td>
-      <td>${e.unidade}</td>
-      <td>${e.setor}</td>
-      <td>${e.patrimonio}</td>
-      <td>${e.status}</td>
-      <td>
-        <button class="sec" onclick='editar(${JSON.stringify(e)})'>Editar</button>
-        <button onclick="remover(${e.id})">Excluir</button>
+      <td>${esc(e.nome)}</td>
+      <td>${esc(e.unidade)}</td>
+      <td>${esc(e.setor)}</td>
+      <td>${esc(e.patrimonio)}</td>
+      <td><span class="${classeStatus(e.status)}">${esc(e.status)}</span></td>
+      <td class="acoes">
+        <button class="sec" data-acao="editar" data-id="${e.id}">Editar</button>
+        <button data-acao="excluir" data-id="${e.id}">Excluir</button>
       </td>
     </tr>`).join('');
+}
+
+function limparForm() {
+  $('form').reset();
+  $('id').value = '';
+  $('formTitulo').textContent = 'Novo equipamento';
+  $('cancelar').hidden = true;
 }
 
 $('form').addEventListener('submit', async ev => {
@@ -45,28 +67,36 @@ $('form').addEventListener('submit', async ev => {
     body: JSON.stringify(body)
   });
   if (!r.ok) return alert('Erro: patrimônio duplicado ou dados inválidos');
-  $('form').reset();
-  $('id').value = '';
-  $('formTitulo').textContent = 'Novo equipamento';
+  limparForm();
   carregar();
 });
 
-function editar(e) {
-  $('id').value = e.id;
-  $('nome').value = e.nome;
-  $('unidade').value = e.unidade;
-  $('setor').value = e.setor;
-  $('patrimonio').value = e.patrimonio;
-  $('statusEq').value = e.status;
-  $('formTitulo').textContent = 'Editando equipamento';
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
+$('cancelar').addEventListener('click', limparForm);
 
-async function remover(id) {
-  if (!confirm('Excluir equipamento?')) return;
-  await fetch(`${API}/equipamentos/${id}`, { method: 'DELETE' });
-  carregar();
-}
+$('lista').addEventListener('click', async ev => {
+  const btn = ev.target.closest('button');
+  if (!btn) return;
+  const id = Number(btn.dataset.id);
+
+  if (btn.dataset.acao === 'editar') {
+    const e = cache.find(x => x.id === id);
+    $('id').value = e.id;
+    $('nome').value = e.nome;
+    $('unidade').value = e.unidade ?? '';
+    $('setor').value = e.setor;
+    $('patrimonio').value = e.patrimonio;
+    $('statusEq').value = e.status;
+    $('formTitulo').textContent = 'Editando equipamento';
+    $('cancelar').hidden = false;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  if (btn.dataset.acao === 'excluir') {
+    if (!confirm('Excluir equipamento?')) return;
+    await fetch(`${API}/equipamentos/${id}`, { method: 'DELETE' });
+    carregar();
+  }
+});
 
 checarSaude();
 carregar();
