@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventário de Equipamentos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Inventário de Equipamentos Médicos</h1>
+    <span id="status" class="badge">verificando...</span>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2 id="formTitulo">Novo equipamento</h2>
+      <form id="form">
+        <input type="hidden" id="id">
+        <input id="nome" placeholder="Nome" required>
+        <input id="setor" placeholder="Setor" required>
+        <input id="patrimonio" placeholder="Patrimônio" required>
+        <select id="statusEq">
+          <option>Ativo</option>
+          <option>Manutenção</option>
+          <option>Inativo</option>
+        </select>
+        <button type="submit">Salvar</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Equipamentos</h2>
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Setor</th><th>Patrimônio</th><th>Status</th><th>Ações</th></tr>
+        </thead>
+        <tbody id="lista"></tbody>
+      </table>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
